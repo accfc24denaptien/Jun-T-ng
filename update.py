@@ -1,15 +1,17 @@
-from datetime import datetime
+import requests
 
-now = datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC")
+joke = requests.get(
+    "https://official-joke-api.appspot.com/random_joke"
+).json()
 
-content = f"""# Auto Update
+text = f"""# Joke
 
-Last update:
+{joke['setup']}
 
-{now}
+{joke['punchline']}
 """
 
-with open("README.md","w",encoding="utf8") as f:
-    f.write(content)
+with open("README.md", "w", encoding="utf-8") as f:
+    f.write(text)
 
 print("README updated")
